@@ -363,9 +363,11 @@ Windows 11, PowerShell con JDK 21 y Node 24.
 
 **Casos libres** (qué prueba cada uno):
 
-- Punto 1 (caso 1.4): devolver el mismo día de la fecha límite (2026-12-08) no genera multa y deja el préstamo en DEVUELTO.
-- Punto 2 (caso 2.4): una fecha con formato inválido ("2026-13-45") responde 400 con "El cuerpo de la petición no es válido" y no llama al servicio.
-- Punto 3 (caso 3.4): intentar prestar "Estructuras de datos en Java" (0 ejemplares) muestra en pantalla "El libro no tiene ejemplares disponibles".
+-**Resumen de las pruebas:**
+
+- Punto 1 (integración, `PrestamoIntegracionTest`): servicio real con H2, sin mocks. Límite de 3 préstamos, cálculo de multa con tope de $20.000, no devolver dos veces y devolución a tiempo sin multa.
+- Punto 2 (API, `PrestamoControllerTest`): MockMvc con el servicio simulado. Préstamo creado, validación, errores y fecha inválida.
+- Punto 3 (E2E, `prestamos.spec.js`): Playwright en el navegador. Prestar desde el formulario, error del cuarto préstamo, devolución con multa y libro sin ejemplares. Cada prueba limpia sus datos con `afterEach`.
 
 **Observaciones** (defectos encontrados, dificultades):
 Configurar JAVA_HOME en Windows para usar el JDK 21 desde la terminal.
