@@ -354,7 +354,7 @@ En Moodle, **el link de su repositorio** (`https://github.com/<su-usuario>/parci
 
 ## Mi entrega
 
-**Nombre:**
+**Nombre:** María José Realpe
 
 **Cómo ejecuté las pruebas** (sistema operativo y comandos):
 
