@@ -370,4 +370,6 @@ Windows 11, PowerShell con JDK 21 y Node 24.
 - Punto 3 (E2E, `prestamos.spec.js`): Playwright en el navegador. Prestar desde el formulario, error del cuarto préstamo, devolución con multa y libro sin ejemplares. Cada prueba limpia sus datos con `afterEach`.
 
 **Observaciones** (defectos encontrados, dificultades):
-Configurar JAVA_HOME en Windows para usar el JDK 21 desde la terminal.
+- Configurar JAVA_HOME en Windows para usar el JDK 21 desde la terminal.
+- IntelliJ no reconocía el backend como proyecto Maven. Tuve que hacer clic derecho sobre `pom.xml` y elegir "Add as Maven Project" para que cargara las dependencias y se pudieran correr las pruebas.
+- Para las pruebas E2E tuve que instalar el navegador de Playwright con `npx playwright install chromium` antes de correr `npx playwright test`.
